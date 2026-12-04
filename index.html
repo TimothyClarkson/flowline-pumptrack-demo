@@ -247,7 +247,7 @@
               <div><dt>Riders at once</dt><dd id="outRiders">—</dd></div>
             </dl>
             <p class="cat-note" id="outNote"></p>
-            <a href="#book" class="btn btn-accent btn-block" id="bookCta">Book a site visit <span class="arr">→</span></a>
+            <a href="#book" class="btn btn-accent btn-block" id="bookCta">Enquire about this plan <span class="arr">→</span></a>
           </div>
         </div>
         <p class="disclaimer"><b>Indicative estimate only.</b> Not a quote. Track only = drawn line × chosen width; Fill in = whole drawn area. Final pricing depends on site conditions, earthworks, drainage, access, design complexity and consents, and is confirmed after a site visit.</p>
@@ -304,13 +304,23 @@
       <label>Notes<textarea name="notes" rows="4" placeholder="Who will ride it, timing, budget or funding stage…"></textarea></label>
       <button class="btn btn-dark btn-block" type="submit">Request site visit <span class="arr">→</span></button>
       <p class="fine">Demo form — nothing is sent or stored.</p>
-      <div class="success" id="bookSuccess" hidden>
-        <div class="tick"><svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="24"/><path d="M15 27l7 7 15-16"/></svg></div>
-        <h3>Thanks — request received.</h3>
-        <p id="successText">We'll be in touch within one working day to lock in a time.</p>
-        <button type="button" class="btn btn-ghost btn-sm" id="againBtn">Start another</button>
-      </div>
     </form>
+    <section class="book-form concept" id="concept" aria-labelledby="conceptTitle" hidden>
+      <h3 id="conceptTitle" tabindex="-1">Create your site concept</h3>
+      <p>Select a 360° site panorama, then place the proposed track in the view. Your photo stays on this device.</p>
+      <label>360° panorama (JPEG, PNG or WebP, up to 32 MB)
+        <input type="file" id="panorama" accept="image/jpeg,image/png,image/webp">
+      </label>
+      <p id="photoStatus" role="status"></p>
+      <div id="conceptTools" hidden>
+        <label>Pan around site<input id="heading" type="range" min="0" max="360" value="180"></label>
+        <label>Layout size<input id="footprint" type="range" min="15" max="80" value="55"></label>
+        <label>Layout height in view<input id="placement" type="range" min="15" max="85" value="68"></label>
+        <canvas id="conceptSheet" width="1000" height="800" aria-label="Site concept showing the proposed layout on the panorama and in plan view"></canvas>
+        <button type="button" id="saveConcept" class="btn btn-dark">Download concept PNG</button>
+      </div>
+      <button type="button" id="againBtn" class="btn btn-ghost">Start another enquiry</button>
+    </section>
   </div>
 </section>
 
@@ -387,6 +397,7 @@
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script src="https://unpkg.com/leaflet-draw@1.0.4/dist/leaflet.draw.js"></script>
 <script src="https://unpkg.com/@turf/turf@6.5.0/turf.min.js"></script>
+<script src="concept.js"></script>
 <script src="app.js"></script>
 <script src="motion.js"></script>
 </body>
