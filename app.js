@@ -348,7 +348,12 @@
     $('#summaryCard').classList.remove('flash'); void $('#summaryCard').offsetWidth; $('#summaryCard').classList.add('flash');
     setTimeout(() => f.querySelector('[name=name]').focus({ preventScroll: true }), 900);
   }
-  $('#bookCta').onclick = prefill;
+  $('#bookCta').onclick = () => {
+    siteConcept.reset();
+    $('#concept').hidden = true;
+    $('#bookForm').hidden = false;
+    prefill();
+  };
   const d = new Date(); d.setDate(d.getDate() + 7); $('#fDate').min = new Date().toISOString().slice(0, 10); $('#fDate').value = d.toISOString().slice(0, 10);
   function formTrackCalc() { const l = parseFloat($('#fLength').value) || 0, w = parseFloat($('#fWidth').value) || 0; const a = Math.round(l * w); if (l && w) { $('#fArea').value = a; $('#fEstimate').value = rangeFor(a); } }
   function syncFormBuild() { const t = $('#fBuild').value === 'Track only'; $('#fLength').disabled = !t; $('#fWidth').disabled = !t; if (!t) { $('#fLength').value = ''; $('#fWidth').value = ''; } }
@@ -363,11 +368,13 @@
       el.classList.toggle('invalid', bad); if (bad) ok = false;
     });
     if (!ok) { toast('Please add your name, organisation and a valid email.'); return; }
-    const first = f.elements.name.value.trim().split(' ')[0];
-    const dt = f.elements.date.value ? new Date(f.elements.date.value + 'T00:00').toLocaleDateString('en-NZ', { weekday: 'long', day: 'numeric', month: 'long' }) : 'a time that suits';
-    $('#successText').textContent = `Thanks ${first} — we'll confirm a visit${f.elements.address.value ? ' to ' + f.elements.address.value : ''} around ${dt}. (Demo only: nothing was sent or stored.)`;
-    $('#bookSuccess').hidden = false;
+    const paths = shapes.getLayers().filter(layer => f.elements.build.value !== 'Fill in' || isClosed(layer))
+      .map(layer => ({ closed: isClosed(layer), points: ringOf(layer).map(point => map.project(point, 18)) }));
+    siteConcept.start(paths, Object.fromEntries(new FormData(f)));
+    f.hidden = true;
+    $('#concept').hidden = false;
+    $('#conceptTitle').focus();
   };
-  $('#againBtn').onclick = () => { $('#bookForm').reset(); $('#bookSuccess').hidden = true; document.querySelectorAll('.prefilled,.invalid').forEach(x => x.classList.remove('prefilled', 'invalid')); syncFormBuild(); };
+  $('#againBtn').onclick = () => { siteConcept.reset(); $('#concept').hidden = true; $('#bookForm').hidden = false; $('#bookForm').reset(); $('#bookForm').elements.name.focus(); document.querySelectorAll('.prefilled,.invalid').forEach(x => x.classList.remove('prefilled', 'invalid')); syncFormBuild(); };
   render();
 })();
